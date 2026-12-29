@@ -15,7 +15,7 @@ This repository provides:
   - `Partial-EMA` ($w = 0.65$ moment blending)
   - `CoDA-VP` (consistency-driven internal BN affine adaptation with a differentiable variance-preserving floor and frozen physical-unit output BN heads)
   - `BN-FT` (supervised labeled reference upper bound)
-- **Complete datasets** (circular simulated D2, multi-frequency elliptical D3, matched-range elliptical simulations `AR 1.00–1.22`, circular experimental phantoms, and experimental `AR 1.22` elliptical phantom) plus the MATLAB FEM generator.
+- **Complete datasets** (circular simulated D2, multi-frequency elliptical D3, matched-range elliptical simulations `AR 1.00–1.22`, circular experimental phantoms, and experimental `AR 1.22` elliptical phantom).
 
 ## Repository Structure
 
@@ -37,24 +37,22 @@ DI2_Net/
 │   ├── run_pel4_elliptical_bn_study.py   # BN transfer algorithms (AdaBN-Seq, Partial-EMA, CoDA-VP, BN-FT)
 │   ├── run_pel4_new_elliptical_check.py  # Matched-range elliptical AR loader & evaluation
 │   └── run_clean_unified_pipeline.py     # End-to-end training, profiling & elliptical BN transfer
-├── data/
-│   ├── circular/
-│   │   ├── samples1516.mat               # D2 circular simulated pool (10 & 20 MHz)
-│   │   ├── param_samples1516.mat         # D2 ground-truth optical parameters
-│   │   ├── exp_data_rev_16.mat           # Unseen circular experimental phantoms
-│   │   ├── mask.mat                      # 64x64 circular domain mask
-│   │   └── split_indices.npz             # Deterministic D2 train/val/test split
-│   ├── multifreq/
-│   │   └── samples_new.mat               # D3 multi-frequency elliptical training pool (20–100 MHz)
-│   └── elliptical/
-│       ├── experimental_ar122.mat        # Experimental AR 1.22 silicone phantom (29 MHz, d = 85 mm)
-│       ├── ratio_1.00/                   # Matched-range FEM simulations (500 samples)
-│       ├── ratio_1.06/                   # Matched-range FEM simulations (500 samples)
-│       ├── ratio_1.10/                   # Matched-range FEM simulations (500 samples)
-│       ├── ratio_1.16/                   # Matched-range FEM simulations (500 samples)
-│       └── ratio_1.22/                   # Matched-range FEM simulations (500 samples)
-└── matlab_fem/
-    └── generate_new_elliptical_datasets.m  # MATLAB FEM generator for AR 1.00–1.22 datasets
+└── data/
+    ├── circular/
+    │   ├── samples1516.mat               # D2 circular simulated pool (10 & 20 MHz)
+    │   ├── param_samples1516.mat         # D2 ground-truth optical parameters
+    │   ├── exp_data_rev_16.mat           # Unseen circular experimental phantoms
+    │   ├── mask.mat                      # 64x64 circular domain mask
+    │   └── split_indices.npz             # Deterministic D2 train/val/test split
+    ├── multifreq/
+    │   └── samples_new.mat               # D3 multi-frequency elliptical training pool (20–100 MHz)
+    └── elliptical/
+        ├── experimental_ar122.mat        # Experimental AR 1.22 silicone phantom (29 MHz, d = 85 mm)
+        ├── ratio_1.00/                   # Matched-range FEM simulations (500 samples)
+        ├── ratio_1.06/                   # Matched-range FEM simulations (500 samples)
+        ├── ratio_1.10/                   # Matched-range FEM simulations (500 samples)
+        ├── ratio_1.16/                   # Matched-range FEM simulations (500 samples)
+        └── ratio_1.22/                   # Matched-range FEM simulations (500 samples)
 ```
 
 ## Installation
@@ -80,10 +78,6 @@ This script trains the dual-branch PEL models (`DI2-Net`, `PEL-AUNet`, `ResNet-D
 ```bash
 python src/decoupling_pipeline.py
 ```
-
-### 3. Regenerate Matched-Range Elliptical FEM Datasets (MATLAB)
-
-Run `matlab_fem/generate_new_elliptical_datasets.m` in MATLAB to regenerate the `AR 1.00`, `1.06`, `1.10`, `1.16`, and `1.22` datasets (`500` phantoms per aspect ratio) matching the optical property, diameter, frequency, contrast, and noise distributions of `D2 + D3`.
 
 ## Data Summary
 
