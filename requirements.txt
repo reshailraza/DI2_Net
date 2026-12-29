@@ -1,0 +1,6 @@
+tensorflow>=2.6.0,<2.16.0
+numpy>=1.19.5
+scipy>=1.7.0
+scikit-learn>=1.0.0
+scikit-image>=0.18.0
+matplotlib>=3.4.0

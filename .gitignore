@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+outputs/
+*.tex
+*.pdf
+*.cls
+*.bst
+*.pptx
+*.aux
+*.out
+.DS_Store
+Thumbs.db
